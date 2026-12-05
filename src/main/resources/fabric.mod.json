@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "cgmap",
+  "version": "${version}",
+  "name": "ChunkGovernor Map",
+  "description": "Client-side map UI for ChunkGovernor (/cg). Explore local terrain and manage chunk groups through standard /cg commands. The server stays authoritative.",
+  "authors": [
+    "Lem0nNa"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.cgmap.CgMapClient"
+    ]
+  },
+  "mixins": ["cgmap.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.0",
+    "minecraft": "1.21.11",
+    "fabric-api": "*"
+  },
+  "contact": {
+    "homepage": "https://github.com/Lem0nNa/cgmap",
+    "sources": "https://github.com/Lem0nNa/cgmap",
+    "issues": "https://github.com/Lem0nNa/cgmap/issues"
+  }
+}

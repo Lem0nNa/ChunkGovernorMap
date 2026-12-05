@@ -1,0 +1,155 @@
+plugins {
+    id 'fabric-loom' version '1.19.4'
+    // ---- 质量闸门（只在构建期生效，不进 jar、不改变运行时行为）----
+    id 'checkstyle'
+    id 'com.github.spotbugs' version '6.5.15'
+    id 'jacoco'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    // 本机到官方源偶发 TLS 超时，阿里云 public 兜一层；找不到会自动回落下一仓库
+    maven { url = 'https://maven.aliyun.com/repository/public' }
+    mavenCentral()
+    maven { url = 'https://maven.fabricmc.net/' }
+}
+
+
+// 真机自测：自动连本地测试服 → 开图 → 截图 → 退出（仅开发期，不进 jar）
+loom {
+    runs {
+        selftest {
+            client()
+            configName = "cgmap selftest"
+            vmArg "-Dcgmap.selftest=true"
+            programArg "--quickPlayMultiplayer"
+            programArg "127.0.0.1:25565"
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+    testImplementation platform('org.junit:junit-bom:6.1.3')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+sourceSets {
+    test {
+        java.srcDir 'tests/java'
+    }
+}
+
+// ---------------------------------------------------------------- 测试 + 覆盖率
+tasks.named('test', Test) {
+    useJUnitPlatform()
+    reports {
+        html.required = true
+        junitXml.required = true
+    }
+    finalizedBy tasks.named('jacocoTestReport')
+}
+
+jacoco {
+    toolVersion = '0.8.16'
+}
+
+tasks.named('jacocoTestReport', JacocoReport) {
+    dependsOn tasks.named('test')
+    reports {
+        xml.required = true
+        html.required = true
+        csv.required = false
+    }
+    // 只统计本模组自己的类（排除 mixin 与入口类）
+    classDirectories.setFrom(
+            files(classDirectories.files.collect {
+                fileTree(dir: it, exclude: ['**/mixin/**', '**/CgMapClient.class'])
+            })
+    )
+}
+
+// 覆盖率门槛：只对“纯逻辑类”设（命令拼装 / 展示口径 / 拒绝判定），整体不设。
+// 理由：其余代码是 Screen 渲染与网络/按键粘合，只有真开客户端点得动才走得到。
+tasks.named('jacocoTestCoverageVerification', JacocoCoverageVerification) {
+    dependsOn tasks.named('test')
+    executionData.setFrom(file("$buildDir/jacoco/test.exec"))
+    sourceDirectories.setFrom(files(sourceSets.main.java.srcDirs))
+    classDirectories.setFrom(files(sourceSets.main.output.classesDirs.collect {
+        fileTree(dir: it, include: [
+                'dev/cgmap/Cg.class',
+                'dev/cgmap/GroupMetrics.class',
+                'dev/cgmap/Refusals.class'
+        ])
+    }))
+    violationRules {
+        rule {
+            element = 'CLASS'
+            limit {
+                counter = 'LINE'
+                value = 'COVEREDRATIO'
+                minimum = 0.9
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------- 静态分析
+checkstyle {
+    toolVersion = '10.26.1'
+    configFile = file('config/checkstyle/checkstyle.xml')
+    ignoreFailures = false
+    maxWarnings = 0
+    maxErrors = 0 // severity=error 的违规也算失败：闸门零容忍
+}
+
+spotbugs {
+    toolVersion = '4.10.5'
+    effort = 'max'
+    reportLevel = 'medium'
+    excludeFilter = file('config/spotbugs/exclude.xml')
+    ignoreFailures = false
+}
+
+tasks.named('check') {
+    dependsOn tasks.named('checkstyleMain'),
+            tasks.named('checkstyleTest'),
+            tasks.named('spotbugsMain'),
+            tasks.named('jacocoTestReport'),
+            tasks.named('jacocoTestCoverageVerification')
+}
+
+processResources {
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+jar {
+    from('LICENSE') {
+        rename { "LICENSE-${project.name}" }
+    }
+}
