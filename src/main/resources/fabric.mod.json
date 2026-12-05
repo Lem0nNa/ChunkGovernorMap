@@ -16,13 +16,13 @@
   },
   "mixins": ["cgmap.mixins.json"],
   "depends": {
-    "fabricloader": ">=0.20.0",
+    "fabricloader": ">=0.18.4",
     "minecraft": "1.21.11",
     "fabric-api": "*"
   },
   "contact": {
-    "homepage": "https://github.com/Lem0nNa/cgmap",
-    "sources": "https://github.com/Lem0nNa/cgmap",
-    "issues": "https://github.com/Lem0nNa/cgmap/issues"
+    "homepage": "https://github.com/Lem0nNa/ChunkGovernorMap",
+    "sources": "https://github.com/Lem0nNa/ChunkGovernorMap",
+    "issues": "https://github.com/Lem0nNa/ChunkGovernorMap/issues"
   }
 }

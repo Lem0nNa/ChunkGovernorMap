@@ -170,7 +170,6 @@ public class ChunkMapScreen extends Screen {
     private long nextSyncAt;
     private boolean showGrid = true;
     private boolean costOpen;
-    private long lastCostReq;
     /** {@code /cg list json} 的高频通道（1 秒一次，只为一件事：让 MSPT 跟着服务器走）。 */
     /** 左键按下的那块区块：松开时如果没拖动，就按它自动选中所在的组。 */
     private int pressCX;
@@ -2481,7 +2480,6 @@ public class ChunkMapScreen extends Screen {
                 }
                 costOpen = true;
                 Cmd.queue(Cg.cost());
-                lastCostReq = System.currentTimeMillis();
                 toast("正在取 /cg cost …");
                 return true;
             }

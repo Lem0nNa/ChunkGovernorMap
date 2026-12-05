@@ -124,7 +124,6 @@ public final class AdminScreen extends Screen {
     private int builtW = -1;
     private int builtH = -1;
 
-    private EditBox msBox;
     private EditBox teamBox;
     private EditBox playerBox;
     private EditBox groupBox;
@@ -433,7 +432,6 @@ public final class AdminScreen extends Screen {
         builtH = height;
         layout();
         clearWidgets();
-        msBox = null;
         teamBox = null;
         playerBox = null;
         groupBox = null;
@@ -738,7 +736,7 @@ public final class AdminScreen extends Screen {
                 }
             }
             case "set" -> {
-                double ms = number(msBox == null ? "" : msBox.getValue(), -1);
+                double ms = number("", -1);
                 if (!needTeam(team)) {
                     return;
                 }
@@ -785,7 +783,7 @@ public final class AdminScreen extends Screen {
                 }
             }
             case "create" -> {
-                double ms = number(msBox == null ? "" : msBox.getValue(), -1);
+                double ms = number("", -1);
                 if (!needTeam(team)) {
                     return;
                 }

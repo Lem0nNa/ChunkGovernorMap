@@ -58,7 +58,11 @@ final class GroupParameterScreen extends Screen {
     private void adjust(int delta) {
         Integer value = number();
         if (value == null) {
-            value = current == null ? Math.max(min, 0) : current;
+            if (current == null) {
+                value = Math.max(min, 0);
+            } else {
+                value = current;
+            }
         }
         input.setValue(Long.toString(Math.clamp((long) value + delta, min, max)));
     }

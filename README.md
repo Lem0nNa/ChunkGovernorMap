@@ -4,7 +4,11 @@
 
 CG Map 是面向 Minecraft **1.21.11** 的 Fabric 客户端模组，配合 [ChunkGovernor](https://github.com/Lem0nNa/ChunkGovernor) 使用。ChunkGovernor 把机器所在的区块组织成组，由服务端决定这些组如何加载、以什么速度运行，以及使用多少预算。CG Map 将这些信息叠加到地形上，让玩家和服主能按实际位置查看和操作。
 
-**本次重发版本为 `1.21.11-1.0.0`。** 下载 GitHub Release 中的 `cgmap-1.21.11-1.0.0.jar`。
+**当前公开版本为 `1.21.11-1.0.0`**（发布日期 2026-12-05）。下载 GitHub Release 中的 `cgmap-1.21.11-1.0.0.jar`。
+
+![CG Map 地图主界面](docs/images/cgmap-screen.png)
+
+*图：CG Map 的地图页。地形、机器组归属和运行/成本信息叠加在同一张图上，右侧可打开组详情与选区操作。*
 
 ## 一张地图，处理三件事
 
@@ -26,11 +30,28 @@ CG Map 是面向 Minecraft **1.21.11** 的 Fabric 客户端模组，配合 [Chun
 
 ## 安装
 
-1. 使用 Minecraft **1.21.11**、Java **21 或更高版本**、Fabric Loader **0.20.0 或更高版本**，并安装适配 1.21.11 的 Fabric API。
+**最低运行环境**：
+
+| 项目 | 要求 |
+|---|---|
+| Minecraft | **1.21.11** |
+| Java | **21+** |
+| Fabric Loader | **0.18.4+** |
+| Fabric API | 适配 1.21.11 的版本 |
+
+**构建/验证环境**（不是玩家最低要求）：
+
+| 项目 | 版本 |
+|---|---|
+| Fabric Loader | 0.20.1 |
+| Fabric API | 0.141.6+1.21.11 |
+| JDK | 25（编译目标 Java 21） |
+
+1. 使用满足最低运行环境的 Fabric 客户端，并安装适配 1.21.11 的 Fabric API。
 2. 把 `cgmap-1.21.11-1.0.0.jar` 放进客户端实例的 `mods/`。升级时移出旧版，同一实例只保留一份 CG Map。
 3. 进入世界后按 **M**。开图键可以在 Minecraft 的按键设置里修改。
 
-**CG Map 只安装在客户端。** 无 ChunkGovernor 的世界仍可浏览地形。使用组管理功能时，服务端需要运行提供对应 `/cg` 命令的 ChunkGovernor。客户端和服务端独立发布，CG Map 的版本号不代表服务端版本要求。
+**CG Map 只安装在客户端。** 无 ChunkGovernor 的世界仍可浏览地形。使用组管理功能时，服务端需要运行 **ChunkGovernor `1.0.0-1.21.11`（当前公开发布，Release 标签 `v1.0.0-1.21.11`）**，或提供兼容 `/cg` 命令与回执格式的更高版本；实际以服务端命令树和回执为准。客户端和服务端独立发布，CG Map 的版本号不代表服务端版本要求。
 
 ## 常用操作
 
@@ -62,7 +83,8 @@ CG Map 是面向 Minecraft **1.21.11** 的 Fabric 客户端模组，配合 [Chun
 
 从源码构建使用 **JDK 25**。在仓库根目录运行 `./gradlew clean build`，Windows 使用 `gradlew.bat clean build`。发布产物位于 `build/libs/`。
 
-- [维护与命令对照](docs/维护与对照.md)包括界面与命令映射、模块职责、缓存排查和移植检查。
-- [变更记录](CHANGELOG.md)
-- [GitHub Issues](https://github.com/Lem0nNa/cgmap/issues)。反馈时可附上客户端和服务端版本、复现步骤，以及对应的命令回执。
-- [MIT 许可证](LICENSE)
+- [维护与命令对照](docs/维护与对照.md)：包括界面与命令映射、模块职责、缓存排查和移植检查。
+- [变更记录](CHANGELOG.md)。
+- [发布说明](docs/RELEASE-NOTES-ZH.md)。
+- [GitHub Issues](https://github.com/Lem0nNa/ChunkGovernorMap/issues)：反馈时请附上客户端和服务端版本、复现步骤，以及对应的命令回执。
+- [MIT 许可证](LICENSE)。

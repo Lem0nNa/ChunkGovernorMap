@@ -49,7 +49,6 @@ public final class CgMirror {
         /** PAUSED 的激活半径（区块数）；0=默认。 */
         public int nearRadius = 2;
         boolean radiusKnown;
-        boolean activateKnown;
         /** 归属队伍（/cg cost 里"队="那一列；控制台组是 server）。 */
         public String owner = "server";
         /** 已知的区块。大组通常只有一部分（面板只给 13×13、/cg admin chunks 只给前 200）。 */
@@ -121,7 +120,6 @@ public final class CgMirror {
         }
         if (row.has("activate")) {
             group.autoActivate = row.get("activate").getAsBoolean();
-            group.activateKnown = true;
         }
     }
 
